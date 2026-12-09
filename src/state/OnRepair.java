@@ -4,21 +4,26 @@ import exception.TruckException;
 import model.Driver;
 import model.Truck;
 
+import java.util.Random;
+
 public class OnRepair implements State{
     @Override
     public void startDriving(Truck truck) {
+        Random rnd = new Random();
+        int rndInt = rnd.nextInt(2) + 1;
 
+        if (rndInt < 2) {
+            truck.setStateObj(new OnBase());
+            truck.setState("on_base");
+            System.out.println("Грузовик отправлен на базу");
 
-//        truck.setStateObj(new OnBase());
-//        truck.setState("on_base");
-//        System.out.println("Грузовик отправлен на базу");
-//
-//        ||
-//
-//        truck.setStateObj(new OnRoute());
-//        truck.setState("on_route");
-//        System.out.println("Грузовик отправлен в рейс");
-//
+        } else {
+            truck.setStateObj(new OnRoute());
+            truck.setState("on_route");
+            System.out.println("Грузовик отправлен в рейс");
+
+        }
+
     }
 
     @Override
