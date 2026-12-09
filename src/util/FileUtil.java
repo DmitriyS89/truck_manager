@@ -24,7 +24,7 @@ public class FileUtil {
             return GSON.fromJson(read, Driver[].class);
 
         } catch (IOException e) {
-            return new Driver[3];
+            return new Driver[0];
         }
 
     }
@@ -37,7 +37,7 @@ public class FileUtil {
             return GSON.fromJson(read, Truck[].class);
 
         } catch (IOException e) {
-            return new Truck[3];
+            return new Truck[0];
         }
 
     }

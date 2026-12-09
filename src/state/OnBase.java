@@ -39,6 +39,7 @@ public class OnBase implements State{
         }
         drivers[freeDriverIndex].setTruck(truck.getName());
         truck.setDriver(drivers[freeDriverIndex].getName());
+        System.out.println("Новый водитель: " + truck.getDriver());
     }
 
     @Override

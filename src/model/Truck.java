@@ -15,6 +15,8 @@ public class Truck {
     private String state;
     private transient State stateObj;
 
+
+
     public void print() {
         System.out.printf("#             : %s%n", id);
         System.out.printf("Truck         : %s%n", name);
@@ -42,6 +44,7 @@ public class Truck {
     }
 
     public void startDriving() {
+        initStateObj();
         try{
             stateObj.startDriving(this);
 
@@ -52,6 +55,7 @@ public class Truck {
     }
 
     public void changeDriver(Driver[] drivers) {
+        initStateObj();
         if(Objects.isNull(stateObj)) {
             initStateObj();
 
@@ -65,7 +69,7 @@ public class Truck {
     }
 
     public void startRepair() {
-
+        initStateObj();
         try {
             stateObj.startRepair(this);
 
