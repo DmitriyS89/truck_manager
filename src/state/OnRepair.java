@@ -1,0 +1,34 @@
+package state;
+
+import exception.TruckException;
+import model.Truck;
+
+public class OnRepair implements State{
+    @Override
+    public void startDriving(Truck truck) {
+
+
+//        truck.setStateObj(new OnBase());
+//        truck.setState("on_base");
+//        System.out.println("Грузовик отправлен на базу");
+//
+//        ||
+//
+//        truck.setStateObj(new OnRoute());
+//        truck.setState("on_route");
+//        System.out.println("Грузовик отправлен в рейс");
+//
+    }
+
+    @Override
+    public void changeDriver(Truck truck) throws TruckException {
+        System.out.println("Невозможно сменить водителя");
+        throw new TruckException("Невозможно сменить водителя");
+    }
+
+    @Override
+    public void startRepair(Truck truck) throws TruckException {
+        System.out.println("Грузовик уже в ремонте");
+        throw new TruckException("Грузовик уже в ремонте");
+    }
+}
