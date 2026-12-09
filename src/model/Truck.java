@@ -78,13 +78,6 @@ public class Truck {
         }
     }
 
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
 
     public void setStateObj(State stateObj) {
         this.stateObj = stateObj;
@@ -94,9 +87,6 @@ public class Truck {
         return name;
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
 
     public String getDriver() {
         return driver;
@@ -106,9 +96,6 @@ public class Truck {
         this.driver = driver;
     }
 
-    public String getState() {
-        return state;
-    }
 
     public void setState(String state) {
         this.state = state;
