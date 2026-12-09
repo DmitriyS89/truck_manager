@@ -1,5 +1,6 @@
 package state;
 
+import model.Driver;
 import model.Truck;
 
 public class OnBase implements State{
@@ -13,7 +14,7 @@ public class OnBase implements State{
     }
 
     @Override
-    public void changeDriver(Truck truck) {
+    public void changeDriver(Truck truck, Driver[] drivers) {
         // To do
     }
 

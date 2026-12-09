@@ -1,5 +1,6 @@
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import model.Driver;
 import model.Truck;
 import state.OnBase;
 import util.FileUtil;
@@ -13,28 +14,13 @@ public class Main {
     public static void main(String[] args) {
 
 
-        Truck[] trucks = FileUtil.readFile();
+        Driver[] drivers = FileUtil.readDriverFile();
 
-        for(Truck t : trucks) {
+        for(Driver t : drivers) {
             System.out.println(t);
-            t.setStateObj(new OnBase());
+
 
         }
-
-        trucks[0].startDriving();
-        trucks[0].startDriving();
-        trucks[0].changeDriver();
-        trucks[0].startRepair();
-        trucks[0].startRepair();
-        trucks[0].changeDriver();
-        trucks[0].startDriving();
-
-        FileUtil.writeFile(trucks);
-
-
-
-
-
 
         }
 

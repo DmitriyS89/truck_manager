@@ -1,6 +1,7 @@
 package state;
 
 import exception.TruckException;
+import model.Driver;
 import model.Truck;
 
 public class OnRepair implements State{
@@ -21,7 +22,7 @@ public class OnRepair implements State{
     }
 
     @Override
-    public void changeDriver(Truck truck) throws TruckException {
+    public void changeDriver(Truck truck, Driver[] drivers) throws TruckException {
         System.out.println("Невозможно сменить водителя");
         throw new TruckException("Невозможно сменить водителя");
     }

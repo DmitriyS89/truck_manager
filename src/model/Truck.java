@@ -5,6 +5,7 @@ import state.OnBase;
 import state.OnRepair;
 import state.OnRoute;
 import state.State;
+import java.util.Objects;
 
 public class Truck {
 
@@ -50,10 +51,13 @@ public class Truck {
 
     }
 
-    public void changeDriver() {
+    public void changeDriver(Driver[] drivers) {
+        if(Objects.isNull(stateObj)) {
+            initStateObj();
 
+        }
         try {
-            stateObj.changeDriver(this);
+            stateObj.changeDriver(this, drivers);
 
         } catch (TruckException e) {
             e.printStackTrace();
