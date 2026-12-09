@@ -1,6 +1,9 @@
 package model;
 
 import exception.TruckException;
+import state.OnBase;
+import state.OnRepair;
+import state.OnRoute;
 import state.State;
 
 public class Truck {
@@ -10,6 +13,32 @@ public class Truck {
     private String driver;
     private String state;
     private transient State stateObj;
+
+    public void print() {
+        System.out.printf("#             : %s%n", id);
+        System.out.printf("Truck         : %s%n", name);
+        System.out.printf("Driver        : %s%n", driver);
+        System.out.printf("Truck state   : %s%n", state.trim().isEmpty() || state == null ? "" : "On " + state);
+    }
+
+    private void initStateObj() {
+        switch (state) {
+            case "on_base":
+                stateObj = new OnBase();
+                break;
+            case "on_route":
+                stateObj = new OnRoute();
+                break;
+            case "on_repair":
+                stateObj = new OnRepair();
+                break;
+            default:
+                stateObj = new OnBase();
+                state = "on_base";
+                break;
+
+        }
+    }
 
     public void startDriving() {
         try{
